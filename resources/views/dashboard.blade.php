@@ -95,7 +95,7 @@ $links = [
 ];
 @endphp
 @foreach($data['items'] as $item)
-                    <a href="/reports" class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600">
+                    <a href="{{ $item['url'] ?? '/reports' }}" class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600">
                         <h3 class="text-lg font-semibold text-gray-800">
                             {{ $item }}
                         </h3>
