@@ -1,5 +1,14 @@
 <?php
 
+Route::get('/run-fix-db', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'TestUsersSeeder', '--force' => true]);
+        return 'MIGRATED + SEEDED OK<br>' . \Illuminate\Support\Facades\Artisan::output();
+    } catch (\Exception $e) { return 'ERROR: ' . $e->getMessage(); }
+});
+
+
 // --- ROLE BASED DASHBOARD FIX ---
 Route::get('/dashboard', function () {
     $u = auth()->user();
