@@ -48,6 +48,7 @@ footer{background:#10264d;color:#c9d6ec;padding:35px 8%;text-align:center}
 <a href="#features">Features</a>
 <a href="#portals">Portals</a>
 <a class="btn" href="/login">Sign In</a>
+        <a class="btn" href="/register" style="background:#fff;color:#4f46e5;border:2px solid #4f46e5;margin-left:10px;">Sign Up</a>
 </div>
 </nav>
 
