@@ -77,7 +77,24 @@
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach($data['items'] as $item)
+                @php
+$links = [
+  'My Children' => '/parent/children',
+  'Academic Reports' => '/reports',
+  'Examination Results' => '/results',
+  'Download Report Cards' => '/report-cards',
+  'Academic Performance' => '/performance',
+  'Student Management' => '/students',
+  'Teacher Management' => '/teachers',
+  'Parent Management' => '/parents',
+  'Class Management' => '/classes',
+  'Subject Management' => '/subjects',
+  'Examination Management' => '/exams',
+  'Report Management' => '/reports',
+  'System Settings' => '/settings',
+];
+@endphp
+@foreach($data['items'] as $item)
                     <div class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600">
                         <h3 class="text-lg font-semibold text-gray-800">
                             {{ $item }}
@@ -88,7 +105,7 @@
                         </p>
 
                         <span class="inline-block mt-4 text-blue-600 font-semibold text-sm">
-                            Coming Soon
+                            View &rarr;
                         </span>
                     </div>
                 @endforeach
