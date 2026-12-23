@@ -55,3 +55,13 @@
         </div>
     </form>
 </x-guest-layout>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const role = new URLSearchParams(window.location.search).get('role');
+  if (role) {
+    const input = document.querySelector('input[name="role"][value="'+role+'"]');
+    if (input) input.checked = true;
+  }
+});
+</script>

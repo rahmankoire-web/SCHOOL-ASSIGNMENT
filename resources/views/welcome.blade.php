@@ -100,5 +100,25 @@ footer{background:#10264d;color:#c9d6ec;padding:35px 8%;text-align:center}
 <p style="margin-top:12px">A smarter way to manage academic performance.</p>
 <p style="margin-top:18px;font-size:12px">© 2026 EduReport. All rights reserved.</p>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const map = {'Administrator':'admin','Teachers':'teacher','Parents':'parent','Students':'parent'};
+  document.querySelectorAll('div').forEach(function(el){
+    const txt = el.innerText.trim();
+    for (const [label, role] of Object.entries(map)) {
+      if (txt.startsWith(label) && el.querySelector('h3, h2, div')) {
+        // only the outer card, not inner text divs
+        if (el.className.includes('shadow') || el.className.includes('rounded') || el.className.includes('bg-white')) {
+          el.style.cursor = 'pointer';
+          el.classList.add('portal-card-click');
+          el.onclick = function(){ window.location.href = '/login?role=' + role; };
+        }
+      }
+    }
+  });
+});
+</script>
+
 </body>
 </html>
