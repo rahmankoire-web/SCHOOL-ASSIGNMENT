@@ -1,0 +1,85 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('students', \App\Http\Controllers\StudentController::class)
+        ->except(['show']);
+});
+
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('teachers', \App\Http\Controllers\TeacherController::class)
+        ->except(['show']);
+});
+
+// Academic Report Routes
+use App\Http\Controllers\ReportController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/reports', [ReportController::class, 'index'])
+        ->name('reports.index');
+
+    Route::get('/reports/{student}', [ReportController::class, 'show'])
+        ->name('reports.show');
+});
+
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
+    Route::get('reports/{student}', [\App\Http\Controllers\ReportController::class, 'show'])->name('reports.show');
+});
+
+// Examination Marks Management
+use App\Http\Controllers\StudentMarkController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/marks/create', [StudentMarkController::class, 'create'])
+        ->name('marks.create');
+
+    Route::post('/marks', [StudentMarkController::class, 'store'])
+        ->name('marks.store');
+});
+
+// Academic Report Approval Routes
+Route::middleware(['auth'])->group(function () {
+    Route::get('/approvals', [
+        \App\Http\Controllers\ReportApprovalController::class,
+        'index'
+    ])->name('approvals.index');
+
+    Route::post('/approvals/{mark}/submit', [
+        \App\Http\Controllers\ReportApprovalController::class,
+        'submit'
+    ])->name('approvals.submit');
+
+    Route::post('/approvals/{mark}/academic', [
+        \App\Http\Controllers\ReportApprovalController::class,
+        'academicApprove'
+    ])->name('approvals.academic');
+
+    Route::post('/approvals/{mark}/headteacher', [
+        \App\Http\Controllers\ReportApprovalController::class,
+        'headteacherApprove'
+    ])->name('approvals.headteacher');
+});
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/parent/dashboard', [\App\Http\Controllers\ParentPortalController::class, 'index'])
+        ->name('parent.dashboard');
+});
