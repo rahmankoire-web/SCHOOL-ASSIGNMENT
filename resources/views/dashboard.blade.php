@@ -107,7 +107,7 @@ $links = [
                         <span class="inline-block mt-4 text-blue-600 font-semibold text-sm">
                             View &rarr;
                         </span>
-                    </div>
+                    </a>
                 @endforeach
             </div>
 
