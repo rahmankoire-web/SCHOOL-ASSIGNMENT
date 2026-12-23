@@ -1,9 +1,5 @@
 <?php
 
-        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'TestUsersSeeder', '--force' => true]);
-        return 'MIGRATED + SEEDED OK<br>' . \Illuminate\Support\Facades\Artisan::output();
-    } catch (\Exception $e) { return 'ERROR: ' . $e->getMessage(); }
-});
 
 
 // --- ROLE BASED DASHBOARD FIX ---
