@@ -55,7 +55,7 @@
             </a>
 
             <x-primary-button class="ms-4">
-                {{ __('Register') }}
+                {{ __('SIGN UP') }}
             </x-primary-button>
         </div>
     </form>
