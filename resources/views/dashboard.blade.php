@@ -79,19 +79,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @php
 $links = [
-  'My Children' => '/parent/children',
-  'Academic Reports' => '/reports',
-  'Examination Results' => '/results',
-  'Download Report Cards' => '/report-cards',
-  'Academic Performance' => '/performance',
-  'Student Management' => '/students',
-  'Teacher Management' => '/teachers',
-  'Parent Management' => '/parents',
-  'Class Management' => '/classes',
-  'Subject Management' => '/subjects',
-  'Examination Management' => '/exams',
-  'Report Management' => '/reports',
-  'System Settings' => '/settings',
+    'My Children' => '/parent/dashboard',
+    'Academic Reports' => '/reports',
+    'Examination Results' => '/marks',
+    'Download Report Cards' => '/reports',
+    'Academic Performance' => '/reports',
+    'Student Management' => '/admin/students',
+    'Teacher Management' => '/teacher/students',
+    'Parent Management' => '/parent/dashboard',
+    'Class Management' => '/teacher/classes',
 ];
 @endphp
 @foreach($data['items'] as $item)
