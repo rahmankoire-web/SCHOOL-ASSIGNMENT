@@ -1,10 +1,10 @@
-FROM php:8.3-cli
+FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y \
-    git unzip libpq-dev libzip-dev libicu-dev \
-    libpng-dev libjpeg-dev libfreetype6-dev \
-    && docker-php-ext-install pdo_pgsql pgsql bcmath intl opcache \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+    git unzip libzip-dev libpng-dev libonig-dev libxml2-dev \
+    libicu-dev libpq-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql mbstring zip exif pcntl bcmath gd intl \
+    && a2enmod rewrite
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -14,8 +14,17 @@ COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-RUN chown -R www-data:www-data storage bootstrap/cache
+RUN chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-EXPOSE 10000
+RUN printf '%s\n' \
+    '<VirtualHost *:80>' \
+    'DocumentRoot /var/www/html/public' \
+    '<Directory /var/www/html/public>' \
+    'AllowOverride All' \
+    'Require all granted' \
+    '</Directory>' \
+    '</VirtualHost>' \
+    > /etc/apache2/sites-available/000-default.conf
 
-CMD php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
+EXPOSE 80

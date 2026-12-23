@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+vendor
+node_modules
+npm-debug.log
+yarn-error.log
+.DS_Store
+storage/logs/*
+.phpunit.cache
