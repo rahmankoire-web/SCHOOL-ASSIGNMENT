@@ -1,32 +1,25 @@
 <?php
-
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     */
+return new class extends Migration {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-        $table->dropColumn('role');
-        $table->string('role')->default('parent')->after('email');
-            //
-        });
+        // Only add if it does NOT exist - safe on fresh DB + re-run
+        if (!Schema::hasColumn('users', 'role')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('role')->default('student')->after('email');
+            });
+        }
     }
-
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-        $table->dropColumn('role');
-        $table->string('role')->default('parent')->after('email');
-            //
-        });
+        // Only drop if it EXISTS - this was the crash
+        if (Schema::hasColumn('users', 'role')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('role');
+            });
+        }
     }
 };
