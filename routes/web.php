@@ -1,5 +1,15 @@
 <?php
 
+// --- ROLE BASED DASHBOARD FIX ---
+Route::get('/dashboard', function () {
+    $u = auth()->user();
+    if (!$u) return redirect('/login');
+    if ($u->role === 'admin') return redirect('/admin/students');
+    if ($u->role === 'teacher') return redirect('/teacher/students');
+    return redirect('/parent/dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
