@@ -46,6 +46,21 @@ class LoginRequest extends FormRequest
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
+        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+            RateLimiter::hit($this->throttleKey());
+            throw ValidationException::withMessages(['email' => trans('auth.failed')]);
+        }
+        // Check role matches selected role
+        $selectedRole = $this->input('role');
+        if ($selectedRole && Auth::user()->role !== $selectedRole) {
+            Auth::logout();
+            throw ValidationException::withMessages(['email' => 'This account is not a '.ucfirst($selectedRole).' account. Please select the correct role.']);
+        }
+        RateLimiter::clear($this->throttleKey());
+    }
+    public function authenticate_old(): void
+    {
+        $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());

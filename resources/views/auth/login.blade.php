@@ -2,7 +2,17 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">I am a:</label>
+            <div class="flex gap-2">
+                <label class="flex-1 cursor-pointer"><input type="radio" name="role" value="parent" class="peer sr-only" checked><span class="block text-center py-2 px-2 rounded-lg border peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 border-gray-300 text-sm">Parent</span></label>
+                <label class="flex-1 cursor-pointer"><input type="radio" name="role" value="teacher" class="peer sr-only"><span class="block text-center py-2 px-2 rounded-lg border peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 border-gray-300 text-sm">Teacher</span></label>
+                <label class="flex-1 cursor-pointer"><input type="radio" name="role" value="admin" class="peer sr-only"><span class="block text-center py-2 px-2 rounded-lg border peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 border-gray-300 text-sm">Admin</span></label>
+            </div>
+        </div>
+        
+        <form method="POST" action="{{ route('login') }}">
         @csrf
 
         <!-- Email Address -->
