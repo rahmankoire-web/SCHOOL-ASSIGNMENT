@@ -31,3 +31,4 @@ EXPOSE 80
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt-get install -y nodejs && npm ci && npm run build
 ENV APP_URL=https://school-academics.onrender.com
 ENV TRUSTED_PROXY=*
+CMD ["./start.sh"]
