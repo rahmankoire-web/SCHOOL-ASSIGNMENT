@@ -28,4 +28,5 @@ RUN printf '%s\n' \
     > /etc/apache2/sites-available/000-default.conf
 
 EXPOSE 80
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt-get install -y nodejs && npm ci && npm run build
 CMD bash -c "touch database/database.sqlite && chown -R www-data:www-data database storage bootstrap/cache && chmod -R 775 storage bootstrap/cache && chmod 664 database/database.sqlite && php artisan migrate --force && apache2-foreground"
