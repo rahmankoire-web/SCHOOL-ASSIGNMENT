@@ -59,6 +59,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 // Examination Marks Management
 use App\Http\Controllers\StudentMarkController;
+use App\Http\Controllers\SchoolController;
 
 Route::get('/admin/school', [SchoolController::class,'index'])->name('admin.school');
 Route::put('/admin/school', [SchoolController::class,'update'])->name('admin.school.update'); // school-management-routes
