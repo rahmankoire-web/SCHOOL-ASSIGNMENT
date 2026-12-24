@@ -47,8 +47,8 @@ class StudentController extends Controller
             'class_id' => 'required|exists:school_classes,id',
         ]);
 
-        $data['name']=($data['first_name']??'').' '.($data['last_name']??'');
-$data['name']=($data['first_name']??'').' '.($data['last_name']??'');
+        $data['name']=trim(($data['first_name']??'').' '.($data['last_name']??''));
+$data['email']=strtolower(($data['first_name']??'student').'.'.($data['last_name']??'').'@school.local');
 Student::create($data);
 
         return redirect()->route('admin.students.index')

@@ -6,15 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    protected $fillable = [
-        'admission_number',
-        'first_name',
-        'last_name',
-        'gender',
-        'date_of_birth',
-        'class_id',
-        'parent_id',
-    ];
+    protected $fillable = ['parent_id','first_name','last_name','name','email','gender','date_of_birth','class_id'];
 
     public function schoolClass()
     {
