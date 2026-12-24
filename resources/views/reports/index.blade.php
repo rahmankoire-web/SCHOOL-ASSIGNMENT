@@ -1,3 +1,5 @@
+@if(auth()->user()->role === 'teacher')
+@if(auth()->user()->role === 'admin')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,11 +69,13 @@
                style="background:#102a43;">
                 Academic Approval Dashboard
             </a>
+@endif
         </p>
         <p>
             <a href="{{ route('marks.create') }}">
                 Enter Examination Marks
             </a>
+@endif
         </p>
         <p>Select a student to view their academic report.</p>
 
