@@ -99,6 +99,7 @@
                                 <a href="{{ route('reports.show', $student->id) }}">
                                     View Report
                                 </a>
+                                    <a href="{{ route('reports.show', $student->id) }}" class="bg-red-600 text-white px-3 py-1 rounded ml-2">⬇ Download PDF</a>
                             </td>
                         </tr>
                     @endforeach
