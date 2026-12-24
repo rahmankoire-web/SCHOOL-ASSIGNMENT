@@ -38,7 +38,7 @@ class RegisteredUserController extends Controller
         ]);
 
         $user = User::create([
-'parent_code'=>'PAR-'.str_pad((App\Models\User::max('id')??0)+1,3,'0',STR_PAD_LEFT),
+'parent_code'=>'PAR-'.str_pad((\App\Models\User::max('id')??0)+1,3,'0',STR_PAD_LEFT),
             'name' => $request->name,
             'email' => $request->email,
             'role' => $request->role,
