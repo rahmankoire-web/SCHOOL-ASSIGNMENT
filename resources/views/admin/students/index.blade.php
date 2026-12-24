@@ -48,7 +48,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button class="text-red-600">Delete</button>
-                                    <label>Parent</label><select name='parent_id'><option value=''>-- No Parent --</option>@foreach(App\Models\User::where('role','parent')->get() as $u)<option value='{{ $u->id }}'>{{ $u->name }} ({{ $u->parent_code ?? '' }} - {{ $u->email }})</option>@endforeach</select><label>Parent</label><select name='parent_id'><option value=''>-- No Parent --</option>@foreach(App\Models\User::where('role','parent')->get() as $u)<option value='{{ $u->id }}'>{{ $u->name }} ({{ $u->parent_code ?? '' }} - {{ $u->email }})</option>@endforeach</select></form>
+                                    </form>
                                 </td>
                             </tr>
                         @empty
