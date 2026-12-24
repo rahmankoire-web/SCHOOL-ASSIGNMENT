@@ -132,8 +132,3 @@ Route::get('/admin/my-students', fn()=>view('admin.my-students'))->middleware(['
 Route::get('/admin/my-children', function(){return view('admin.my-children',['children'=>App\Models\Student::where('parent_id',auth()->id())->get()]);})->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-children');
 Route::get('/admin/academic-reports', fn()=>view('admin.academic-reports'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.academic-reports');
 
-// TEMP MIGRATE - delete after it works
-Route::get('/migrate-now-xyz123', function(){
-Artisan::call('migrate', ['--force'=>true]);
-return nl2br(Artisan::output());
-});
