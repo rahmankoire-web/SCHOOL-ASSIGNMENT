@@ -1,24 +1,16 @@
 <?php
-
 namespace App\Http\Middleware;
-
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
-
-class CheckRole
-{
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next, ...$roles): Response
-    {
-        if (!auth()->check() || !in_array(auth()->user()->role, $roles)) {
-            abort(403, 'Unauthorized');
+class CheckRole {
+    public function handle(Request $request, Closure $next, ...$roles) {
+        $user = $request->user();
+        if (!$user) return redirect('/login');
+        $userRoles = method_exists($user, 'getRoleNames') ? $user->getRoleNames()->toArray() : [$user->role ?? null];
+        if (in_array('admin', $userRoles)) return $next($request);
+        foreach ($roles as $role) {
+            if (in_array($role, $userRoles)) return $next($request);
         }
-        return $next($request);
-    }
+        abort(403, 'Unauthorized');
     }
 }
