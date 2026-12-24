@@ -47,11 +47,7 @@
             ],
         ];
 
-        $allowed=['teacher'=>['Student','Mark','Exam','Class','Attendance','Timetable','Academic','Result'],'parent'=>['Child','Result','Fee','Attendance','Announcement','Exam','Academic','My']];
-if(isset($dashboards[$role]) && isset($allowed[$role])){
-$dashboards[$role]['services']=array_values(array_filter($dashboards[$role]['services'],function($s)use($allowed,$role){foreach($allowed[$role] as $k){if(str_contains($s['title'],$k))return true;}return false;}));}
-}
-$data = $dashboards[$role] ?? $dashboards['parent'];
+        $data = $dashboards[$role] ?? $dashboards['parent'];
     @endphp
 
     <div class="py-10 bg-gray-100 min-h-screen">
