@@ -126,3 +126,5 @@ Route::get('/admin/marks/create', fn()=>view('admin.marks.create'))->middleware(
 Route::get('/admin/approvals/create', fn()=>view('admin.approvals.create'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.approvals.create');
 Route::get('/admin/fees', fn()=>view('admin.fees'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.fees.index');
 Route::get('/admin/announcements', fn()=>view('admin.announcements'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.announcements.index');
+
+Route::get('/admin/my-students', fn()=>view('admin.my-students'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-students');

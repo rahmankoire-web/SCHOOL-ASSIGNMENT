@@ -91,7 +91,7 @@ $links = [
 @endphp
 @php
 if($role==='teacher'){
-$links=['My Students'=>'/admin/students','Enter Marks'=>'/admin/marks/create','Examinations'=>'/admin/examinations','My Classes'=>'/admin/classes','Submit for Approval'=>'/admin/approvals/create'];
+$links=['My Students'=>'/admin/my-students','Enter Marks'=>'/admin/marks/create','Examinations'=>'/admin/examinations','My Classes'=>'/admin/classes','Submit for Approval'=>'/admin/approvals/create'];
 }
 if($role==='parent'){
 $links=['My Children'=>'/admin/students','Academic Reports'=>'/admin/students','Fees'=>'/admin/fees','Announcements'=>'/admin/announcements'];
