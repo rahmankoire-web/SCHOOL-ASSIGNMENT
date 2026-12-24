@@ -94,7 +94,7 @@ if($role==='teacher'){
 $links=['My Students'=>'/admin/my-students','Enter Marks'=>'/admin/marks/create','Examinations'=>'/admin/examinations','My Classes'=>'/admin/classes','Submit for Approval'=>'/admin/approvals/create'];
 }
 if($role==='parent'){
-$links=['My Children'=>'/admin/students','Academic Reports'=>'/admin/students','Fees'=>'/admin/fees','Announcements'=>'/admin/announcements'];
+$links=['My Children'=>'/admin/my-children','Academic Reports'=>'/admin/academic-reports','Fees'=>'/admin/fees','Announcements'=>'/admin/announcements'];
 }
 @endphp
 @foreach($links as $item => $url)

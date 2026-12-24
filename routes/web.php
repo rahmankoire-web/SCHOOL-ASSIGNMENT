@@ -128,3 +128,6 @@ Route::get('/admin/fees', fn()=>view('admin.fees'))->middleware(['auth','role:ad
 Route::get('/admin/announcements', fn()=>view('admin.announcements'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.announcements.index');
 
 Route::get('/admin/my-students', fn()=>view('admin.my-students'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-students');
+
+Route::get('/admin/my-children', fn()=>view('admin.my-children'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-children');
+Route::get('/admin/academic-reports', fn()=>view('admin.academic-reports'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.academic-reports');
