@@ -11,7 +11,11 @@ class ReportApprovalController extends Controller
 {
     public function index()
     {
+        $role = auth()->user()->role;
         $marks = StudentMark::with(['student', 'subject'])
+            ->when($role === 'teacher', fn($q) => $q->where('approval_status', 'pending'))
+            ->when($role === 'academic', fn($q) => $q->where('approval_status', 'submitted'))
+            ->when($role === 'headteacher', fn($q) => $q->where('approval_status', 'academic_approved'))
             ->latest()
             ->get();
 

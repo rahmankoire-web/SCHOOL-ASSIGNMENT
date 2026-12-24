@@ -79,19 +79,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @php
 $links = [
-    'My Children' => '/parent/dashboard',
-    'Academic Reports' => '/reports',
-    'Examination Results' => '/marks',
-    'Download Report Cards' => '/reports',
-    'Academic Performance' => '/reports',
     'Student Management' => '/admin/students',
-    'Teacher Management' => '/teacher/students',
-    'Parent Management' => '/parent/dashboard',
-    'Class Management' => '/teacher/classes',
+    'Teacher Management' => '/admin/teachers',
+    'Class Management' => '/admin/classes',
+    'Subject Management' => '/admin/subjects',
+    'Examination Management' => '/marks/create',
+    'Academic Approval' => '/approvals',
 ];
 @endphp
-@foreach($data['items'] as $item)
-                    <a href="{{ $item['url'] ?? '/reports' }}" class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600">
+@foreach($links as $item => $url)
+                    <a href="{{ $url }}" class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600">
                         <h3 class="text-lg font-semibold text-gray-800">
                             {{ $item }}
                         </h3>

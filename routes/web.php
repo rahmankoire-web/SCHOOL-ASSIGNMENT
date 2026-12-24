@@ -60,6 +60,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 // Examination Marks Management
 use App\Http\Controllers\StudentMarkController;
 
+// school-management-routes
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::view('/classes', 'admin.classes.index')->name('admin.classes.index');
+    Route::view('/subjects', 'admin.subjects.index')->name('admin.subjects.index');
+    Route::view('/examinations', 'admin.examinations.index')->name('admin.examinations.index');
+});
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/marks/create', [StudentMarkController::class, 'create'])
         ->middleware('role:teacher,admin')->name('marks.create');
