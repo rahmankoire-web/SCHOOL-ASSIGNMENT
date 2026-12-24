@@ -9,7 +9,14 @@
                 @csrf
                 @include('admin.students.form')
                 <button class="bg-blue-700 text-white px-6 py-3 rounded-lg mt-5">
-                    Save Student
+                    <label>Parent ID</label>
+<select name='parent_id'>
+<option value=''>-- Select Parent --</option>
+@foreach(App\Models\User::where('role','parent')->get() as $u)
+<option value='{{ $u->id }}'>{{ $u->name }} ({{ $u->parent_code ?? '' }} - {{ $u->email }})</option>
+@endforeach
+</select>
+<button>Save Student
                 </button>
             </form>
         </div>
