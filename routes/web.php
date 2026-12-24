@@ -30,12 +30,12 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin,teacher,parent'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('students', \App\Http\Controllers\StudentController::class)
         ->except(['show']);
 });
 
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin,teacher,parent'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('teachers', \App\Http\Controllers\TeacherController::class)
         ->except(['show']);
 });
@@ -52,7 +52,7 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/reports/{student}/download', [ReportController::class, 'download'])->name('reports.download');
 });
 
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin,teacher,parent'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/{student}', [\App\Http\Controllers\ReportController::class, 'show'])->name('reports.show');
 });
@@ -69,15 +69,15 @@ Route::put('/admin/school', [SchoolController::class,'update'])->name('admin.sch
 Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::view('/classes', 'admin.classes.index')->name('admin.classes.index');
     Route::view('/subjects', 'admin.subjects.index')->name('admin.subjects.index');
-        Route::get('/classes', [ClassController::class, 'index'])->middleware('role:admin')->name('admin.classes.index');
-    Route::post('/classes', [ClassController::class, 'store'])->middleware('role:admin')->name('admin.classes.store');
-    Route::delete('/classes/{id}', [ClassController::class, 'destroy'])->middleware('role:admin')->name('admin.classes.destroy');
-        Route::get('/subjects', [SubjectController::class, 'index'])->middleware('role:admin')->name('admin.subjects.index');
-    Route::post('/subjects', [SubjectController::class, 'store'])->middleware('role:admin')->name('admin.subjects.store');
-    Route::delete('/subjects/{id}', [SubjectController::class, 'destroy'])->middleware('role:admin')->name('admin.subjects.destroy');
-    Route::get('/examinations', [ExaminationController::class, 'index'])->middleware('role:admin')->name('admin.examinations.index');
-    Route::post('/examinations', [ExaminationController::class, 'store'])->middleware('role:admin')->name('admin.examinations.store');
-    Route::delete('/examinations/{examination}', [ExaminationController::class, 'destroy'])->middleware('role:admin')->name('admin.examinations.destroy');
+        Route::get('/classes', [ClassController::class, 'index'])->middleware('role:admin,teacher,parent')->name('admin.classes.index');
+    Route::post('/classes', [ClassController::class, 'store'])->middleware('role:admin,teacher,parent')->name('admin.classes.store');
+    Route::delete('/classes/{id}', [ClassController::class, 'destroy'])->middleware('role:admin,teacher,parent')->name('admin.classes.destroy');
+        Route::get('/subjects', [SubjectController::class, 'index'])->middleware('role:admin,teacher,parent')->name('admin.subjects.index');
+    Route::post('/subjects', [SubjectController::class, 'store'])->middleware('role:admin,teacher,parent')->name('admin.subjects.store');
+    Route::delete('/subjects/{id}', [SubjectController::class, 'destroy'])->middleware('role:admin,teacher,parent')->name('admin.subjects.destroy');
+    Route::get('/examinations', [ExaminationController::class, 'index'])->middleware('role:admin,teacher,parent')->name('admin.examinations.index');
+    Route::post('/examinations', [ExaminationController::class, 'store'])->middleware('role:admin,teacher,parent')->name('admin.examinations.store');
+    Route::delete('/examinations/{examination}', [ExaminationController::class, 'destroy'])->middleware('role:admin,teacher,parent')->name('admin.examinations.destroy');
 });
 
 Route::middleware(['auth'])->group(function () {
@@ -89,7 +89,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // Academic Report Approval Routes
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'role:admin,teacher,parent'])->group(function () {
     Route::get('/approvals', [
         \App\Http\Controllers\ReportApprovalController::class,
         'index'
@@ -116,3 +116,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/parent/dashboard', [\App\Http\Controllers\ParentPortalController::class, 'index'])
         ->name('parent.dashboard');
 });
+
+Route::get('/fees', fn()=>view('admin.fees'))->middleware('role:admin,teacher,parent')->name('admin.fees.index');
+Route::get('/announcements', fn()=>view('admin.announcements'))->middleware('role:admin,teacher,parent')->name('admin.announcements.index');
+Route::get('/marks/create', fn()=>view('admin.marks.create'))->middleware('role:admin,teacher')->name('admin.marks.create');
+Route::get('/approvals/create', fn()=>view('admin.approvals.create'))->middleware('role:admin,teacher')->name('admin.approvals.create');
