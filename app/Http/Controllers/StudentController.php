@@ -39,7 +39,7 @@ class StudentController extends Controller
         $this->checkAdmin();
 
         $data = $request->validate([
-            'admission_number' => 'required|string|max:50|unique:students',
+            'admission_number','parent_id' => 'required|string|max:50|unique:students',
             'first_name' => 'required|string|max:100',
             'last_name' => 'required|string|max:100',
             'gender' => 'nullable|in:Male,Female',
@@ -66,7 +66,7 @@ class StudentController extends Controller
         $this->checkAdmin();
 
         $data = $request->validate([
-            'admission_number' => 'required|string|max:50|unique:students,admission_number,' . $student->id,
+            'admission_number','parent_id' => 'required|string|max:50|unique:students,admission_number,' . $student->id,
             'first_name' => 'required|string|max:100',
             'last_name' => 'required|string|max:100',
             'gender' => 'nullable|in:Male,Female',

@@ -129,5 +129,5 @@ Route::get('/admin/announcements', fn()=>view('admin.announcements'))->middlewar
 
 Route::get('/admin/my-students', fn()=>view('admin.my-students'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-students');
 
-Route::get('/admin/my-children', fn()=>view('admin.my-children'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-children');
+Route::get('/admin/my-children', function(){return view('admin.my-children',['children'=>App\Models\Student::where('parent_id',auth()->id())->get()]);})->middleware(['auth','role:admin,teacher,parent'])->name('admin.my-children');
 Route::get('/admin/academic-reports', fn()=>view('admin.academic-reports'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.academic-reports');
