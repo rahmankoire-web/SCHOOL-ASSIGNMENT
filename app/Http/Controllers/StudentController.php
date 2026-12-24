@@ -47,7 +47,9 @@ class StudentController extends Controller
             'class_id' => 'required|exists:school_classes,id',
         ]);
 
-        Student::create($data);
+        $data['name']=($data['first_name']??'').' '.($data['last_name']??'');
+$data['name']=($data['first_name']??'').' '.($data['last_name']??'');
+Student::create($data);
 
         return redirect()->route('admin.students.index')
             ->with('success', 'Student registered successfully.');
