@@ -43,6 +43,7 @@ class TeacherController extends Controller
         ]);
 
         $user = User::create([
+'parent_code'=>'PAR-'.str_pad((App\Models\User::max('id')??0)+1,3,'0',STR_PAD_LEFT),
             'name' => $data['first_name'].' '.$data['last_name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
