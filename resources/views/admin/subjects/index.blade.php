@@ -1,13 +1,15 @@
-@extends('layouts.app')
-@section('content')
-<div class="container py-4"><h1>Subject Management</h1>
-@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
-<form method="POST" action="{{ route('admin.subjects.store') }}" class="d-flex gap-2 mb-3">@csrf
-<input name="name" class="form-control" placeholder="Subject name" required>
-<input name="code" class="form-control" placeholder="Code (optional)">
-<button class="btn btn-primary">Add Subject</button></form>
-<table class="table"><tr><th>Name</th><th>Code</th><th></th></tr>
-@foreach($subjects as $s)<tr><td>{{ $s->name }}</td><td>{{ $s->code }}</td>
-<td><form method="POST" action="{{ route('admin.subjects.destroy',$s) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Delete</button></form></td></tr>@endforeach</table>
-<a href="{{ url('/dashboard') }}" class="btn btn-secondary">Back to Dashboard</a></div>
-@endsection
+<x-app-layout>
+<x-slot name="header"><h2>Subject Management</h2></x-slot>
+<div class='py-6 max-w-4xl mx-auto px-4'>
+@if(session('success'))<div>{{ session('success') }}</div>@endif
+<form method='POST' action="{{ route('admin.subjects.store') }}">
+@csrf
+<input name='name' placeholder='Subject name' required>
+<input name='code' placeholder='Code e.g. ENG'>
+<button>Add Subject</button></form>
+@forelse($subjects as $s)
+<div>{{ $s->name }} {{ $s->code ?? '' }}</div>
+<form method='POST' action="{{ route('admin.subjects.destroy', $s->id) }}">
+@csrf @method('DELETE')<button>Delete</button></form>
+@empty<p>No subjects yet.</p>@endforelse
+</div></x-app-layout>

@@ -60,6 +60,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 // Examination Marks Management
 use App\Http\Controllers\StudentMarkController;
 use App\Http\Controllers\SchoolController;
+use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\ClassController;
 use App\Http\Controllers\ExaminationController;
 
@@ -71,6 +72,9 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
         Route::get('/classes', [ClassController::class, 'index'])->middleware('role:admin')->name('admin.classes.index');
     Route::post('/classes', [ClassController::class, 'store'])->middleware('role:admin')->name('admin.classes.store');
     Route::delete('/classes/{id}', [ClassController::class, 'destroy'])->middleware('role:admin')->name('admin.classes.destroy');
+        Route::get('/subjects', [SubjectController::class, 'index'])->middleware('role:admin')->name('admin.subjects.index');
+    Route::post('/subjects', [SubjectController::class, 'store'])->middleware('role:admin')->name('admin.subjects.store');
+    Route::delete('/subjects/{id}', [SubjectController::class, 'destroy'])->middleware('role:admin')->name('admin.subjects.destroy');
     Route::get('/examinations', [ExaminationController::class, 'index'])->middleware('role:admin')->name('admin.examinations.index');
     Route::post('/examinations', [ExaminationController::class, 'store'])->middleware('role:admin')->name('admin.examinations.store');
     Route::delete('/examinations/{examination}', [ExaminationController::class, 'destroy'])->middleware('role:admin')->name('admin.examinations.destroy');
