@@ -85,7 +85,7 @@ $links = [
     'School Management' => '/admin/school',
         'Class Management' => '/admin/classes',
     'Subject Management' => '/admin/subjects',
-    'Examination Management' => '/marks/create',
+    'Examination Management' => '/examinations',
     'Academic Approval' => '/approvals',
 ];
 @endphp
