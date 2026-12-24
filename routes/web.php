@@ -49,6 +49,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/reports/{student}', [ReportController::class, 'show'])
         ->name('reports.show');
+Route::get('/reports/{student}/download', [ReportController::class, 'download'])->name('reports.download');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
