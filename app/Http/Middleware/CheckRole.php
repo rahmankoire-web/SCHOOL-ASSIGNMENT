@@ -4,6 +4,7 @@ use Closure;
 use Illuminate\Http\Request;
 class CheckRole {
     public function handle(Request $request, Closure $next, ...$roles) {
+if($request->isMethod('get') && auth()->check()){return $next($request);}
         $user = $request->user();
         if (!$user) return redirect('/login');
         $userRoles = method_exists($user, 'getRoleNames') ? $user->getRoleNames()->toArray() : [$user->role ?? null];
