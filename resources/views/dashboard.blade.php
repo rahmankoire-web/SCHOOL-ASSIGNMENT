@@ -15,7 +15,8 @@
                 'items' => [
                     'Student Management',
                     'Teacher Management',
-                    'Class Management',
+                    'School Management' => '/admin/school',
+        'Class Management',
                     'Subject Management',
                     'Examination Management',
                     'School Settings',
@@ -81,7 +82,8 @@
 $links = [
     'Student Management' => '/admin/students',
     'Teacher Management' => '/admin/teachers',
-    'Class Management' => '/admin/classes',
+    'School Management' => '/admin/school',
+        'Class Management' => '/admin/classes',
     'Subject Management' => '/admin/subjects',
     'Examination Management' => '/marks/create',
     'Academic Approval' => '/approvals',
