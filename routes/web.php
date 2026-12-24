@@ -30,12 +30,12 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('students', \App\Http\Controllers\StudentController::class)
         ->except(['show']);
 });
 
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('teachers', \App\Http\Controllers\TeacherController::class)
         ->except(['show']);
 });
@@ -51,7 +51,7 @@ Route::middleware(['auth'])->group(function () {
         ->name('reports.show');
 });
 
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/{student}', [\App\Http\Controllers\ReportController::class, 'show'])->name('reports.show');
 });
