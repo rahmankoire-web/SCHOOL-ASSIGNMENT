@@ -121,3 +121,8 @@ Route::get('/fees', fn()=>view('admin.fees'))->middleware('role:admin,teacher,pa
 Route::get('/announcements', fn()=>view('admin.announcements'))->middleware('role:admin,teacher,parent')->name('admin.announcements.index');
 Route::get('/marks/create', fn()=>view('admin.marks.create'))->middleware('role:admin,teacher')->name('admin.marks.create');
 Route::get('/approvals/create', fn()=>view('admin.approvals.create'))->middleware('role:admin,teacher')->name('admin.approvals.create');
+
+Route::get('/admin/marks/create', fn()=>view('admin.marks.create'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.marks.create');
+Route::get('/admin/approvals/create', fn()=>view('admin.approvals.create'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.approvals.create');
+Route::get('/admin/fees', fn()=>view('admin.fees'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.fees.index');
+Route::get('/admin/announcements', fn()=>view('admin.announcements'))->middleware(['auth','role:admin,teacher,parent'])->name('admin.announcements.index');
