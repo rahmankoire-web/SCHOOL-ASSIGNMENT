@@ -1,5 +1,3 @@
-@if(auth()->user()->role === 'teacher')
-@if(auth()->user()->role === 'admin')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,6 +63,7 @@
         <h2>Student Reports</h2>
 
         <p>
+@if(auth()->user()->role === 'admin')
             <a href="{{ route('approvals.index') }}"
                style="background:#102a43;">
                 Academic Approval Dashboard
@@ -72,6 +71,7 @@
 @endif
         </p>
         <p>
+@if(auth()->user()->role === 'teacher')
             <a href="{{ route('marks.create') }}">
                 Enter Examination Marks
             </a>

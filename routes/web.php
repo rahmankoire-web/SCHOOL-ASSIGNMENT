@@ -61,14 +61,14 @@ use App\Http\Controllers\StudentMarkController;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/marks/create', [StudentMarkController::class, 'create'])
-        ->name('marks.create');
+        ->middleware('role:teacher,admin')->name('marks.create');
 
     Route::post('/marks', [StudentMarkController::class, 'store'])
         ->name('marks.store');
 });
 
 // Academic Report Approval Routes
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/approvals', [
         \App\Http\Controllers\ReportApprovalController::class,
         'index'
