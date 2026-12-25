@@ -18,7 +18,8 @@ class StudentController extends Controller
         $this->checkAdmin();
 
         foreach (['S1','S2','S3','S4','S5','S6'] as $name) {
-            SchoolClass::firstOrCreate(['name' => $name]);
+            SchoolClass::firstOrCreate(['teacher_id' => 'required',
+            'name' => $name]);
         }
 
         $students = Student::with('schoolClass')->latest()->get();
