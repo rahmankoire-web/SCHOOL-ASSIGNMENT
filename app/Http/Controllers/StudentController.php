@@ -18,11 +18,14 @@ class StudentController extends Controller
         $this->checkAdmin();
 
         foreach (['S1','S2','S3','S4','S5','S6'] as $name) {
-            SchoolClass::firstOrCreate(['teacher_id' => 'required',
+            SchoolClass::firstOrCreate([
             'name' => $name]);
         }
 
         $students = Student::with('schoolClass')->latest()->get();
+    if(auth()->user() && (auth()->user()->role ?? '') == 'teacher'){
+        $students = $students->where('teacher_id', auth()->id());
+    }
 
         return view('admin.students.index', compact('students'));
     }
@@ -40,6 +43,7 @@ class StudentController extends Controller
         $this->checkAdmin();
 
         $data = $request->validate([
+            'teacher_id' => 'required|exists:users,id',
             'admission_number','parent_id' => 'required|string|max:50|unique:students',
             'first_name' => 'required|string|max:100',
             'last_name' => 'required|string|max:100',
